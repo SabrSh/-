@@ -1,12 +1,14 @@
 const mirnaData = {
   mir15: {
-    name: "miR-15a-5p",
+    name: "hsa-miR-15a-5p",
+    accession: "MIMAT0000068",
     description:
       "Зрелая микроРНК человека, изучаемая в качестве регулятора экспрессии гена BCL2."
   },
 
   mir16: {
-    name: "miR-16-5p",
+    name: "hsa-miR-16-5p",
+    accession: "MIMAT0000069",
     description:
       "Зрелая микроРНК человека, рассматриваемая в исследовании взаимодействия с геном BCL2."
   }
@@ -19,6 +21,9 @@ selector.addEventListener("change", function () {
 
   document.getElementById("mirnaName").textContent =
     selected.name;
+
+  document.getElementById("mirnaAccession").textContent =
+    "Идентификатор miRBase: " + selected.accession;
 
   document.getElementById("mirnaDescription").textContent =
     selected.description;
