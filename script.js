@@ -374,6 +374,7 @@ const glossarySearch = document.getElementById("glossarySearch");
 const glossaryCount = document.getElementById("glossaryCount");
 
 function renderGlossary(query = "") {
+
   const searchText = query.toLowerCase().trim();
 
   const filteredTerms = glossaryTerms.filter(function(item) {
@@ -384,8 +385,13 @@ function renderGlossary(query = "") {
     );
   });
 
-  glossaryCount.textContent =
-    "Найдено терминов: " + filteredTerms.length;
+  const visibleTerms = searchText
+    ? filteredTerms
+    : filteredTerms.slice(0, 3);
+
+  glossaryCount.textContent = searchText
+    ? "Найдено терминов: " + filteredTerms.length
+    : "Показано 3 из " + glossaryTerms.length + " терминов";
 
   if (filteredTerms.length === 0) {
     glossaryList.innerHTML =
@@ -393,31 +399,30 @@ function renderGlossary(query = "") {
     return;
   }
 
-  
-glossaryList.innerHTML = filteredTerms.map(function(item) {
-  return `
-    <article class="glossary-item">
-      <h3>${item.en}</h3>
+  glossaryList.innerHTML = visibleTerms.map(function(item) {
+    return `
+      <article class="glossary-item">
+        <h3>${item.en}</h3>
 
-      <div class="glossary-language">
-        <strong>Русский:</strong> ${item.ru}
-      </div>
+        <div class="glossary-language">
+          <strong>Русский:</strong> ${item.ru}
+        </div>
 
-      <div class="glossary-language">
-        <strong>Қазақша:</strong> ${item.kz}
-      </div>
+        <div class="glossary-language">
+          <strong>Қазақша:</strong> ${item.kz}
+        </div>
 
-      <div class="glossary-language">
-        <strong>English:</strong> ${item.en}
-      </div>
+        <div class="glossary-language">
+          <strong>English:</strong> ${item.en}
+        </div>
 
-      <div class="glossary-definition">
-        <strong>Дефиниция:</strong>
-        <p>${item.definition}</p>
-      </div>
-    </article>
-  `;
-}).join("");
+        <div class="glossary-definition">
+          <strong>Дефиниция:</strong>
+          <p>${item.definition}</p>
+        </div>
+      </article>
+    `;
+  }).join("");
 
 }
 
