@@ -1655,3 +1655,12 @@ button:not(:disabled):focus-visible {
 .authors-group + .student-card {
   margin-top: 18px;
 }
+.sources-more summary {
+  color: #a78bfa;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sources-more summary:hover {
+  color: #c4b5fd;
+}
